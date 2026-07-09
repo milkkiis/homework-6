@@ -1,0 +1,95 @@
+<!-- 
+    <table> - это основной контейнер для всей таблицы
+    <thead> - секция заголовка таблицы
+    <tbody> - содержит основные данные таблицы
+    <tfoot> - содержит итоговые данные таблицы
+    <th> - ячейка заголовка
+    <tr> - строка таблицы
+    <td> - ячейка с данными внутри строки
+    
+    
+    Если расположить <tfoot> в самом верху таблицы, браузер не выдаст ошибку, но отображаться всегда будет внизу таблицы-->
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Стили для заголовка и подвала заданы чере style="", остальной стиль через подключенный файл CSS, в файле CSS находится пример кода стилизации -->
+    <link rel="stylesheet" href="/styles.css">
+    <title>Таблицы</title>
+</head>
+<!-- Создание таблицы с помощью тега <table> -->
+<body>
+    <table style="border-collapse: collapse; width: 100%; border: 2px solid rgb(17, 14, 65);">
+        <caption>Расписание занятий на неделю</caption>
+        <thead>
+            <tr style="background-color: rgb(17, 14, 65); color: white; padding: 10px">
+                <th style="border: 1px solid rgb(253, 253, 253); padding: 10px;">День</th>
+                <th style="border: 1px solid rgb(255, 255, 255); padding: 10px;">Время</th>
+                <th style="border: 1px solid rgb(255, 255, 255); padding: 10px;">Предмет</th>
+                <th style="border: 1px solid rgb(255, 255, 255); padding: 10px;">Преподователь</th>
+                <th style="border: 1px solid rgb(255, 255, 255); padding: 10px;">Аудитория</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <!-- Использован атрибут <rowspan> для объединения 2 ячеек в столбце, в следующей строке 4 ячейки т.к. 1 объединена -->
+                <td rowspan="2" class="day">Понедельник</td>
+                <td class="time">09:00–10:30</td>
+                <td>HTML/CSS основы</td>
+                <td>Иванова А.С.</td>
+                <td>205</td>
+            </tr>
+            <tr>
+                <td class="time">10:45–12:15</td>
+                <td>JavaScript</td>
+                <td>Сидорова М.Н.</td>
+                <td>310</td>
+            </tr>           
+            <tr>
+                <td class="day">Вторник</td>
+                <td class="time">09:00–10:30</td>
+                <td>React разработка</td>
+                <td>Иванова А.С.</td>
+                <td>502</td>
+            </tr>
+            <tr>
+                <td rowspan="2" class="day">Среда</td>
+                <td class="time">09:00–10:30</td>
+                <td>Базы данных</td>
+                <td>Сидорова М.Н.</td>
+                <td>401</td>
+            </tr>
+            <tr>
+                <td class="time" >10:45–12:15</td>
+                <td>Git и командная работа</td>
+                <td>Петров К.В.</td>
+                <td>503</td>
+            </tr>
+            <tr>
+                <td class="day">Четверг</td>
+                <td class="time">09:00–12:15</td>
+                <td>Проектная работа</td>
+                <td>Петров К.В.</td>
+                <td>202</td>
+            </tr>
+            <tr>
+                <td class="day">Пятница</td>
+                <td class="time">09:00–10:30</td>
+                <td>Английский язык</td>
+                <td>Кузнецов Д.А.</td>
+                <td>206</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <!-- Растягивание даты на все колонки с помощью атрибута <colspan> -->
+                <td colspan="5" style="border: 1px solid rgb(17, 14, 65); padding: 5px; background-color: rgb(220, 219, 223); font-size: 16px;">Расписание актуально на 09.07.2026</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>
